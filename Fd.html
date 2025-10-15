@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        /* Global styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            color: #fff;
+        }
+
+        header, section, footer {
+            text-align: center;
+            padding: 20px;
+        }
+
+        nav a {
+            margin: 0 15px;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Login section */
+        #login {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 30px;
+            border-radius: 8px;
+            width: 300px;
+            margin: 50px auto;
+        }
+
+        input[type="text"], input[type="password"], input[type="submit"] {
+            display: block;
+            width: 100%;
+            margin-bottom: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        input[type="text"], input[type="password"] {
+            background: #fff;
+            color: #000;
+        }
+
+        input[type="submit"] {
+            background: #2575fc;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background: #1b63d2;
+        }
+
+        /* Project carousel */
+        #projects {
+            padding: 50px 20px;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 15px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .carousel div {
+            flex: none;
+            width: 250px;
+            height: 150px;
+            background: #444;
+            border-radius: 8px;
+            scroll-snap-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        /* Contact section */
+        #contact {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 8px;
+            width: 50%;
+            margin: 50px auto;
+        }
+
+        footer {
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to My Website</h1>
+        <nav>
+            <a href="#login">Login</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="login">
+        <h2>Login</h2>
+        <form>
+            <input type="text" placeholder="Username">
+            <input type="password" placeholder="Password">
+            <input type="submit" value="Login">
+        </form>
+    </section>
+
+    <section id="projects">
+        <h2>My Projects</h2>
+        <div class="carousel">
+            <div>Project 1</div>
+            <div>Project 2</div>
+            <div>Project 3</div>
+            <div>Project 4</div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Me</h2>
+        <p>Email: fuadalabi2019@gmail.com</p>
+        <p>Phone: 07040623297</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 My Website</p>
+    </footer>
+
+    <script>
+        // Optional: Smooth carousel scrolling effect on button press
+        document.querySelectorAll('.carousel').forEach(carousel => {
+            carousel.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                carousel.scrollBy({
+                    left: e.deltaY < 0 ? -300 : 300,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
